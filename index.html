@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c5ce7">
+<meta name="robots" content="noindex,nofollow">
+<title>برنامه‌ی من</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fb;--kart:#fff;--matn:#1c1d2b;--kam:#7b7f95;--ac:#6c5ce7;--khat:#e6e8f2;--sh:rgba(40,40,90,.1);--qermez:#e5253b}
+[data-tam=tar]{--bg:#0f111a;--kart:#181b29;--matn:#eceefa;--kam:#8c91ab;--ac:#8b7dff;--khat:#262a3d;--sh:rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;font-family:Vazirmatn,Tahoma,sans-serif}
+body{background:var(--bg);color:var(--matn);min-height:100vh;background-image:radial-gradient(circle at 90% -10%,rgba(108,92,231,.22),transparent 40%),radial-gradient(circle at 0 110%,rgba(0,184,217,.16),transparent 40%);background-attachment:fixed}
+button{cursor:pointer;border:0;background:none;color:inherit;font-size:1rem}
+input,select,textarea{width:100%;padding:.65rem .8rem;border:1px solid var(--khat);border-radius:12px;background:var(--bg);color:var(--matn);font-size:1rem;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+input[type=color]{padding:.15rem;height:2.6rem}
+#app{max-width:1000px;margin:auto;padding:0 .9rem 5rem}
+header{position:sticky;top:0;z-index:5;padding:.7rem 0 .3rem;background:linear-gradient(var(--bg) 75%,transparent)}
+.hd{display:flex;gap:.5rem;align-items:center}
+.hd input{flex:1;border-radius:20px}
+.hd button{background:var(--kart);box-shadow:0 2px 10px var(--sh);border-radius:14px;padding:.55rem .8rem;white-space:nowrap}
+.hs{display:flex;gap:.4rem;align-items:center;font-weight:600}
+.av{background:var(--ac);color:#fff;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-size:.85rem}
+nav{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 0 .2rem;scrollbar-width:none}
+nav button{padding:.5rem .9rem;border-radius:20px;white-space:nowrap;color:var(--kam);font-weight:600}
+nav button.fa{background:var(--ac);color:#fff;box-shadow:0 4px 14px var(--sh)}
+.sr{display:flex;justify-content:space-between;align-items:center;margin:1rem 0 .7rem;gap:.5rem;flex-wrap:wrap}
+.asli{background:var(--ac);color:#fff;padding:.6rem 1.1rem;border-radius:14px;font-weight:600;box-shadow:0 4px 14px var(--sh)}
+.kart{background:var(--kart);border-radius:18px;padding:.85rem 1rem;box-shadow:0 2px 12px var(--sh);margin-bottom:.6rem;position:relative;transition:.25s}
+.kar{display:flex;gap:.8rem;align-items:center;border-right:5px solid var(--r)}
+.kar .gh{flex:1;min-width:0}
+.mt{font-weight:600;word-break:break-word}
+.ri{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.35rem;font-size:.78rem;align-items:center}
+.chip{background:color-mix(in srgb,var(--r) 20%,transparent);color:var(--r);padding:.1rem .6rem;border-radius:10px;font-weight:600}
+.ol-b,.mh{color:var(--kam)}
+.mh.bad{color:var(--qermez);font-weight:600}
+.sh{background:var(--qermez);color:#fff;padding:.05rem .5rem;border-radius:8px;font-size:.7rem}
+.ol3 .ol-b{color:var(--qermez)}
+.done .mt{text-decoration:line-through;color:var(--kam)}
+.done{opacity:.55}
+.ab{display:flex;gap:.1rem}
+.ab button{padding:.3rem;border-radius:10px;font-size:.95rem;opacity:.75}
+.ab button:hover{background:var(--khat);opacity:1}
+.tik input{display:none}
+.tik i{display:block;width:1.6rem;height:1.6rem;border-radius:50%;border:2px solid var(--kam);cursor:pointer;transition:.25s;position:relative}
+.tik input:checked+i{background:#20c997;border-color:#20c997}
+.tik input:checked+i:after{content:"✓";color:#fff;position:absolute;inset:0;display:grid;place-items:center;font-size:.9rem}
+.tik.pop i{animation:pop .5s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.5);box-shadow:0 0 0 10px rgba(32,201,151,.25)}100%{transform:scale(1)}}
+.kh{color:var(--kam);text-align:center;padding:1rem;font-size:.9rem}
+.bar{height:10px;background:var(--khat);border-radius:8px;overflow:hidden;margin:.4rem 0 1rem}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#20c997);transition:.5s}
+.tb{display:flex;gap:.5rem;align-items:center;margin-bottom:.6rem;color:var(--kam);font-size:.9rem}
+.tb select{width:auto}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem}
+.yad{background:color-mix(in srgb,var(--r) 14%,var(--kart));border-top:5px solid var(--r);margin:0}
+.yad p{white-space:pre-wrap;margin:.4rem 0;font-size:.92rem;word-break:break-word}
+.hf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.7rem}
+.rz{background:var(--kart);border-radius:18px;padding:.8rem;box-shadow:0 2px 12px var(--sh)}
+.rz.em{outline:2px solid var(--ac)}
+.rz h4{display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem}
+.rz h4 small{flex:1;color:var(--kam);font-weight:400}
+.pl{background:var(--ac);color:#fff;width:1.7rem;height:1.7rem;border-radius:50%}
+.bi{display:flex;align-items:center;gap:.3rem;padding:.4rem .5rem;border-radius:12px;background:color-mix(in srgb,var(--r) 10%,transparent);margin-bottom:.35rem;font-size:.85rem;justify-content:space-between}
+.salam h1{font-size:1.6rem;font-weight:800}
+.salam p{color:var(--kam);margin-bottom:1rem}
+.amar{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1rem}
+.amar div{background:var(--kart);border-radius:18px;padding:.8rem;text-align:center;box-shadow:0 2px 12px var(--sh)}
+.amar b{display:block;font-size:1.6rem;color:var(--ac)}
+.amar span{font-size:.78rem;color:var(--kam)}
+h3.bk{margin:1rem 0 .5rem}
+.ex{display:flex;align-items:center;gap:.8rem;border-right:5px solid var(--r)}
+.ex .rq{font-size:1.5rem;font-weight:800;color:var(--r);min-width:4.2rem;text-align:center}
+.ex .gh{flex:1}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin-bottom:1rem}
+.hr{text-align:center;color:var(--kam);font-size:.8rem}
+.ro{background:var(--kart);border-radius:12px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;box-shadow:0 1px 6px var(--sh)}
+.ro.em{background:var(--ac);color:#fff}
+.ro span{display:flex;gap:2px;height:6px}
+.ro u{width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.ro u.emtehan{background:var(--qermez)}.ro u.kar{background:#f59f00}
+.cn{display:flex;justify-content:space-between;align-items:center}
+.cn h2{font-size:1.15rem}
+.mo{position:fixed;inset:0;background:rgba(10,10,30,.55);display:grid;place-items:center;padding:1rem;z-index:20;backdrop-filter:blur(4px)}
+.mb{background:var(--kart);border-radius:22px;padding:1.2rem;width:100%;max-width:420px;max-height:90vh;overflow:auto;animation:bala .25s}
+@keyframes bala{from{transform:translateY(25px);opacity:0}}
+.fl{display:block;margin:.6rem 0;font-size:.85rem;color:var(--kam);font-weight:600}
+.fl>*{margin-top:.25rem;color:var(--matn)}
+.mosh{display:flex;gap:.5rem;align-items:center;margin:.8rem 0;color:var(--qermez);font-weight:600;font-size:.9rem;border:1.5px solid var(--qermez);border-radius:12px;padding:.55rem .7rem;cursor:pointer}
+.mosh input{width:auto}
+.bt{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.8rem}
+.bt button{padding:.6rem 1.1rem;border-radius:14px}
+.ln{display:grid;place-items:center;min-height:100vh;padding:1rem}
+.lb{background:var(--kart);padding:2rem;border-radius:26px;box-shadow:0 10px 40px var(--sh);text-align:center;width:100%;max-width:380px}
+.lb h1{margin-bottom:.3rem}.lb p{color:var(--kam);margin-bottom:1.2rem}
+.lb .asli{width:100%;margin-top:.7rem;padding:.8rem}
+.hb{display:flex;gap:.8rem;margin-top:.5rem}
+.hb button{flex:1;background:var(--bg);padding:1.3rem .5rem;border-radius:18px;font-weight:800;font-size:1.1rem;border:2px solid var(--khat);transition:.2s}
+.hb button:hover{border-color:var(--ac);transform:translateY(-3px)}
+.hb .av{margin:0 auto .4rem;width:3rem;height:3rem;font-size:1.3rem}
+@media(max-width:520px){.amar b{font-size:1.2rem}}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;align-items:start}
+.baks{background:color-mix(in srgb,var(--kart) 92%,transparent);backdrop-filter:blur(16px);border:1px solid var(--khat);border-radius:28px;padding:1.1rem 1rem .6rem;box-shadow:0 14px 40px var(--sh)}
+.baks h3.bk{margin:0 0 .8rem;padding-bottom:.7rem;border-bottom:1px solid var(--khat)}
+.baks .kart,.baks .bi{background:color-mix(in srgb,var(--bg) 65%,var(--kart));box-shadow:none;border:1px solid var(--khat);backdrop-filter:none}
+.baks .kart:hover{box-shadow:0 8px 20px var(--sh)}
+.baks .bi{padding:.6rem .7rem;margin-bottom:.6rem}
+/* ---- طراحی مدرن ---- */
+:root{--g1:#6c5ce7;--g2:#a855f7;--g3:#ec4899;--grad:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));--shisheh:color-mix(in srgb,var(--kart) 78%,transparent);--lab:rgba(255,255,255,.55)}
+[data-tam=tar]{--lab:rgba(255,255,255,.07);--g1:#7c6cff}
+body{background:var(--bg);overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.38;animation:shenavar 18s ease-in-out infinite alternate}
+body::before{background:#7c6cff;top:-18vmax;right:-14vmax}
+body::after{background:#ff6bb5;bottom:-20vmax;left:-14vmax;animation-delay:-9s;opacity:.28}
+[data-tam=tar] body::before,[data-tam=tar] body::after{opacity:.2}
+@keyframes shenavar{to{transform:translate(6vmax,5vmax) scale(1.15)}}
+#bd{animation:vorudi .4s ease}
+@keyframes vorudi{from{opacity:0;transform:translateY(14px)}}
+header{background:none}
+.hd button,.hd input{background:var(--shisheh);backdrop-filter:blur(14px);border:1px solid var(--lab);box-shadow:0 4px 18px var(--sh)}
+.hd input{border-radius:22px;padding:.7rem 1rem}
+.hd button{transition:.2s}.hd button:hover{transform:translateY(-2px)}
+.av{background:var(--grad);box-shadow:0 3px 10px rgba(168,85,247,.45)}
+.kart,.rz,.amar div{background:var(--shisheh);backdrop-filter:blur(14px);border:1px solid var(--lab);border-radius:22px;box-shadow:0 8px 28px var(--sh);transition:transform .25s,box-shadow .25s}
+.kart:hover,.rz:hover{transform:translateY(-3px);box-shadow:0 14px 34px var(--sh)}
+.yad{background:linear-gradient(160deg,color-mix(in srgb,var(--r) 22%,var(--kart)),var(--shisheh));border-top-width:6px}
+.asli{background:var(--grad);border-radius:16px;box-shadow:0 8px 22px rgba(168,85,247,.38);transition:.2s}
+.asli:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 28px rgba(168,85,247,.5)}
+.asli:active{transform:scale(.97)}
+.salam h1{font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.amar div:nth-child(1) b{color:#6c5ce7}.amar div:nth-child(2) b{color:#20c997}.amar div:nth-child(3) b{color:#ec4899}
+.amar b{font-size:2rem;font-weight:800}
+.amar div{padding:1.1rem .6rem}
+h3.bk{display:flex;align-items:center;gap:.5rem;font-size:1.05rem}
+h3.bk:before{content:"";width:5px;height:1.2em;border-radius:4px;background:var(--grad)}
+.sr h2{font-size:1.4rem;font-weight:800}
+.bar{height:14px;border-radius:10px;background:var(--shisheh);border:1px solid var(--lab)}
+.bar b{background:var(--grad);border-radius:10px}
+.ro{border:1px solid var(--lab);background:var(--shisheh);transition:.2s}.ro:hover{transform:scale(1.08)}
+.ro.em{background:var(--grad);box-shadow:0 6px 16px rgba(168,85,247,.45)}
+.rz.em{outline:0;border:1.5px solid var(--g2);box-shadow:0 8px 28px rgba(168,85,247,.3)}
+.pl{background:var(--grad)}
+.bi{border-radius:14px;border:1px solid var(--lab)}
+.mo{background:rgba(15,10,40,.5);backdrop-filter:blur(8px)}
+.mb{background:var(--kart);border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+input,select,textarea{background:color-mix(in srgb,var(--bg) 70%,var(--kart));border-radius:14px}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--g2) 30%,transparent)}
+.ln{background:none}
+.lb{background:var(--shisheh);backdrop-filter:blur(20px);border:1px solid var(--lab);border-radius:30px;padding:2.4rem 2rem;box-shadow:0 20px 60px var(--sh);animation:vorudi .6s}
+.lb h1{font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lb:before{content:"📚";display:block;font-size:3rem;margin-bottom:.4rem;animation:shenavar2 3s ease-in-out infinite alternate}
+@keyframes shenavar2{to{transform:translateY(-8px) rotate(-6deg)}}
+.hb button{background:var(--shisheh);border-radius:22px;padding:1.5rem .5rem}
+.hb button:hover{border-color:var(--g2);box-shadow:0 12px 28px rgba(168,85,247,.3)}
+.hb .av{width:3.4rem;height:3.4rem;font-size:1.5rem}
+nav button{transition:.2s}
+nav button.fa{background:var(--grad);box-shadow:0 6px 18px rgba(168,85,247,.4)}
+nav button span{margin-inline-end:.3rem}
+html{-webkit-text-size-adjust:100%}
+body,.ln{min-height:100vh;min-height:100dvh}
+@media(min-width:900px){
+#app{max-width:1180px;padding:0 1.5rem 3rem}
+header{padding-top:1rem}
+.hd input{max-width:520px}
+.hf{grid-template-columns:repeat(4,1fr)}
+.gr{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.ro{aspect-ratio:1.4}
+.cg{gap:.5rem}
+}
+@media(max-width:640px){
+.hd{flex-wrap:wrap}
+.hd input{order:5;flex:1 0 100%}
+.hd button{padding:.55rem .7rem}
+.mo{align-items:end;padding:0}
+.mb{max-width:none;border-radius:26px 26px 0 0;max-height:92vh;max-height:92dvh;padding-bottom:calc(1.2rem + env(safe-area-inset-bottom))}
+.hf,.dash{grid-template-columns:1fr}
+nav{bottom:calc(.6rem + env(safe-area-inset-bottom))}
+.baks{padding:.9rem .8rem .4rem}
+}
+@media(max-width:520px){.gr{grid-template-columns:1fr}.cg{gap:.2rem}.ro{border-radius:10px;font-size:.9rem}.lb{padding:2rem 1.2rem}}
+@media(pointer:coarse){
+.ab button{padding:.55rem;font-size:1.1rem}
+.pl{width:2.3rem;height:2.3rem}
+.tik i{width:1.9rem;height:1.9rem}
+.kart:hover,.rz:hover,.hd button:hover,.ro:hover{transform:none}
+}
+@media(max-width:640px){
+nav{position:fixed;bottom:.6rem;left:.6rem;right:.6rem;z-index:9;justify-content:space-between;gap:.1rem;padding:.4rem;background:var(--shisheh);backdrop-filter:blur(20px);border:1px solid var(--lab);border-radius:26px;box-shadow:0 10px 36px var(--sh)}
+nav button{display:flex;flex-direction:column;align-items:center;font-size:.62rem;padding:.35rem .45rem;border-radius:18px;flex:1;min-width:0}
+nav button span{margin:0;font-size:1.25rem}
+#app{padding-bottom:6.5rem}
+.salam h1{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const RAMZ='13579nm',HESABHA=['negin','mmd'];
+const ROZHA=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنج‌شنبه','جمعه'];
+const MAH=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const OLAV={3:'مهم',2:'متوسط',1:'کم'};
+const FORM={
+dars:{n:'درس',f:[['nam','نام درس','m'],['rang','رنگ','c']]},
+kar:{n:'تسک',f:[['matn','عنوان','m'],['dars','درس','d'],['olaviat','اولویت','o'],['mohlat','ددلاین','t']]},
+yad:{n:'نوت',f:[['onvan','عنوان','m'],['matn','متن','a'],['dars','درس','d'],['barchasb','برچسب','m'],['rang','رنگ','c']]},
+barname:{n:'درس در برنامه',f:[['ruz','روز','r'],['dars','درس','d'],['matn','توضیح (اختیاری)','m']]},
+ruydad:{n:'رویداد',f:[['matn','عنوان','m'],['tarikh','تاریخ','t']]},
+emtehan:{n:'امتحان',f:[['dars','درس','d'],['tarikh','تاریخ','t']]}
+};
+const LAZEM={dars:['nam'],kar:['matn'],yad:[],barname:['dars'],ruydad:['matn','tarikh'],emtehan:['dars','tarikh']};
+const TABHA=[['emruz','🏠','امروز'],['kar','✅','تسک‌ها'],['yad','📝','نوت‌ها'],['barname','📅','برنامه هفتگی'],['taghvim','🗓️','تقویم'],['emtehan','⏳','امتحان‌ها'],['dars','🎨','درس‌ها']];
+let dade,hesab=null,tab='emruz',jostoju='',mahOfset=0,tartib='olaviat',marhale=0;
+
+function bekhan(){try{return JSON.parse(localStorage.getItem('barname_v1'))||{items:[]}}catch(e){return{items:[]}}}
+function zakhire(){try{localStorage.setItem('barname_v1',JSON.stringify(dade))}catch(e){}}
+/* ===== تنظیمات فایربیس: اینجا رو با firebaseConfig خودت عوض کن ===== */
+const FIREBASE_CONFIG={apiKey:'AIzaSyAiRB541vDRIOrf2D6nmy9YJJgdionjvoI',authDomain:'bffnm1.firebaseapp.com',projectId:'bffnm1',storageBucket:'bffnm1.firebasestorage.app',messagingSenderId:'451191550011',appId:'1:451191550011:web:1cc460a8a37205fcd46c1e'};
+/* ================================================================= */
+const ONLINE=typeof firebase!='undefined'&&FIREBASE_CONFIG.apiKey!='PASTE';
+let sabr=0,zamanBd,db;
+const khata=e=>alert('خطا در ذخیره: '+e.message);
+dade=ONLINE?{items:[]}:bekhan();
+if(ONLINE){
+firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();
+db.collection('items').onSnapshot(s=>{
+dade={items:s.docs.map(d=>d.data())};
+clearTimeout(zamanBd);zamanBd=setTimeout(()=>{if(hesab&&$('#bd'))bd()},Math.max(0,sabr-Date.now()));
+},e=>alert('اتصال به دیتابیس برقرار نشد: '+e.message))}
+function neveshtan(i){
+if(ONLINE)db.collection('items').doc(String(i.id)).set(i).catch(khata);
+else{if(!dade.items.includes(i))dade.items.push(i);zakhire()}}
+function pakkardan(id){
+if(ONLINE)db.collection('items').doc(String(id)).delete().catch(khata);
+else{dade.items=dade.items.filter(x=>x.id!=id);zakhire()}}
+try{localStorage.removeItem('barname_hesab');if(localStorage.getItem('barname_tam')=='tar')document.documentElement.dataset.tam='tar'}catch(e){}
+
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bam=()=>dade.items.filter(i=>i.hesab==hesab||i.moshtarak);
+const az=t=>bam().filter(i=>i.t==t);
+const peyda=id=>dade.items.find(i=>i.id==id);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const jal=d=>{const p=new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);const g=k=>+(p.find(x=>x.type==k||(k=='year'&&x.type=='relatedYear'))||{}).value;return[g('year'),g('month'),g('day')]};
+const tarikhFa=s=>{if(!s)return'';const[y,m,d]=jal(new Date(s+'T12:00:00'));return fa(d)+' '+MAH[m-1]+' '+fa(y)};
+const rozMonde=s=>Math.round((new Date(s+'T12:00:00')-new Date(iso(new Date())+'T12:00:00'))/864e5);
+const chip=id=>{const d=peyda(id);return d?`<span class=chip style="--r:${d.rang}">${esc(d.nam)}</span>`:''};
+const rangDars=id=>(peyda(id)||{}).rang||'var(--ac)';
+const nesh=i=>i.moshtarak?'<b class=sh>مشترک</b>':'';
+const dokme=id=>`<span class=ab><button onclick="baz('','${id}')" title="ویرایش">✏️</button><button onclick="hazf('${id}')" title="حذف">🗑️</button></span>`;
+const khali=t=>`<p class=kh>${t}</p>`;
+const head=(t,n)=>`<div class=sr><h2>${t}</h2><button class=asli onclick="baz('${n}')">＋ افزودن</button></div>`;
+const onv=i=>i.t=='emtehan'?'امتحان '+((peyda(i.dars)||{}).nam||''):i.t=='yad'?(i.onvan||i.matn):i.matn;
+const sortKar=l=>l.slice().sort((a,b)=>(a.done-b.done)||(tartib=='mohlat'?((a.mohlat||'9')>(b.mohlat||'9')?1:-1):tartib=='jadid'?(b.id>a.id?1:-1):(b.olaviat-a.olaviat)||((a.mohlat||'9')>(b.mohlat||'9')?1:-1)));
+
+const kartKar=i=>{const r=i.mohlat?rozMonde(i.mohlat):0;return`<div class="kart kar${i.done?' done':''} ol${i.olaviat}" style="--r:${rangDars(i.dars)}"><label class=tik><input type=checkbox ${i.done?'checked':''} onchange="tik('${i.id}',this)"><i></i></label><div class=gh><div class=mt>${esc(i.matn)}</div><div class=ri>${chip(i.dars)}<span class=ol-b>${OLAV[i.olaviat]}</span>${i.mohlat?`<span class="mh${r<0&&!i.done?' bad':''}">${tarikhFa(i.mohlat)}</span>`:''}${nesh(i)}</div></div>${dokme(i.id)}</div>`};
+const kartYad=i=>`<div class="kart yad" style="--r:${i.rang||'#6c5ce7'}"><div class=cn><div class=mt>${i.pin?'📌 ':''}${esc(i.onvan)}</div><span class=ab><button onclick="pin('${i.id}')" title="پین">${i.pin?'📍':'📌'}</button><button onclick="baz('','${i.id}')">✏️</button><button onclick="hazf('${i.id}')">🗑️</button></span></div><p>${esc(i.matn)}</p><div class=ri>${chip(i.dars)}${i.barchasb?`<span class=ol-b>#${esc(i.barchasb)}</span>`:''}${nesh(i)}</div></div>`;
+const kartEmtehan=i=>{const r=rozMonde(i.tarikh),d=peyda(i.dars);return`<div class="kart ex" style="--r:${rangDars(i.dars)}"><div class=rq>${r<0?'✓':r==0?'امروز':fa(r)}</div><div class=gh><div class=mt>${r<0?'امتحان':r==0?'امروز امتحان':'روز تا امتحان'} ${d?esc(d.nam):''}</div><div class=ri><span class=mh>${tarikhFa(i.tarikh)}</span>${nesh(i)}</div></div>${dokme(i.id)}</div>`};
+const kartRuydad=i=>`<div class="kart kar" style="--r:var(--ac)"><div class=gh><div class=mt>${esc(onv(i))}</div><div class=ri><span class=mh>${tarikhFa(i.tarikh||i.mohlat)}</span>${nesh(i)}</div></div>${dokme(i.id)}</div>`;
+
+function emruzV(){
+const n=new Date(),[y,m,d]=jal(n),ruz=(n.getDay()+1)%7,im=iso(n),kh=az('kar'),bazha=kh.filter(k=>!k.done),emT=kh.filter(k=>k.mohlat==im),emD=emT.filter(k=>k.done).length;
+const pl=az('barname').filter(x=>x.ruz==ruz),ex=az('emtehan').filter(e=>rozMonde(e.tarikh)>=0).sort((a,b)=>a.tarikh>b.tarikh?1:-1).slice(0,3),ev=az('ruydad').filter(e=>e.tarikh>=im).sort((a,b)=>a.tarikh>b.tarikh?1:-1).slice(0,4);
+return`<div class=salam><h1>سلام ${hesab} 👋</h1><p>${ROZHA[ruz]} ${fa(d)} ${MAH[m-1]} ${fa(y)}</p></div>
+<div class=amar><div><b>${fa(bazha.length)}</b><span>تسک باز</span></div><div><b>${fa(emD)}/${fa(emT.length)}</b><span>تسک امروز</span></div><div><b>${fa(pl.length)}</b><span>درس امروز</span></div></div>
+<div class=dash>
+<section class=baks><h3 class=bk>📅 برنامه‌ی امروز</h3>${pl.map(x=>`<div class=bi style="--r:${rangDars(x.dars)}"><span>${chip(x.dars)} ${esc(x.matn)}</span>${nesh(x)}${dokme(x.id)}</div>`).join('')||khali('برای امروز درسی نیست')}</section>
+<section class=baks><h3 class=bk>✅ تسک‌های باز</h3>${sortKar(bazha).slice(0,5).map(kartKar).join('')||khali('همه‌چیز انجام شده 🎉')}</section>
+<section class=baks><h3 class=bk>⏳ امتحان‌های نزدیک</h3>${ex.map(kartEmtehan).join('')||khali('امتحانی ثبت نشده')}</section>
+<section class=baks><h3 class=bk>🗓️ رویدادهای پیش‌رو</h3>${ev.map(kartRuydad).join('')||khali('رویدادی نیست')}</section>
+</div>`}
+
+function karV(){
+const l=az('kar'),k=l.filter(x=>x.done).length,dr=l.length?Math.round(k*100/l.length):0;
+return head('تسک‌ها','kar')+`<div class=bar><b style="width:${dr}%"></b></div><div class=tb>${fa(k)} از ${fa(l.length)} انجام شده · مرتب‌سازی:<select onchange="tartib=this.value;bd()"><option value=olaviat ${tartib=='olaviat'?'selected':''}>اولویت</option><option value=mohlat ${tartib=='mohlat'?'selected':''}>ددلاین</option><option value=jadid ${tartib=='jadid'?'selected':''}>جدیدترین</option></select></div>`+(sortKar(l).map(kartKar).join('')||khali('هنوز تسکی نیست؛ دکمه‌ی افزودن رو بزن'))}
+
+function yadV(){
+const l=az('yad').slice().sort((a,b)=>(!!b.pin-!!a.pin)||(b.id>a.id?1:-1));
+return head('نوت‌ها','yad')+(l.length?`<div class=gr>${l.map(kartYad).join('')}</div>`:khali('هنوز نوتی نیست؛ با دکمه‌ی + بنویس'))}
+
+function barnameV(){
+const em=(new Date().getDay()+1)%7,b=az('barname');
+return head('برنامه‌ی هفتگی','barname')+`<div class=hf>${ROZHA.map((r,j)=>{const l=b.filter(x=>x.ruz==j);return`<div class="rz${j==em?' em':''}"><h4>${r}<small>${fa(l.length)} درس</small><button class=pl onclick="baz('barname','',{ruz:${j}})">+</button></h4>${l.map(x=>`<div class=bi style="--r:${rangDars(x.dars)}"><span>${chip(x.dars)} ${esc(x.matn)}</span>${nesh(x)}${dokme(x.id)}</div>`).join('')||khali('خالی')}</div>`}).join('')}</div>`}
+
+function mahBegir(of){
+const d=new Date();d.setHours(12);d.setDate(d.getDate()-(jal(d)[2]-1));
+for(let i=0;i<Math.abs(of);i++){d.setDate(d.getDate()+(of>0?32:-1));d.setDate(d.getDate()-(jal(d)[2]-1))}
+return d}
+function taghvimV(){
+const s=mahBegir(mahOfset),[sy,sm]=jal(s),rooz=[],d=new Date(s);
+while(jal(d)[1]==sm){rooz.push(iso(d));d.setDate(d.getDate()+1)}
+const rv=bam().filter(i=>i.tarikh||i.mohlat),dar=x=>rv.filter(i=>(i.tarikh||i.mohlat)==x),emr=iso(new Date());
+let g=ROZHA.map(r=>`<div class=hr>${r[0]}</div>`).join('')+'<i></i>'.repeat((s.getDay()+1)%7);
+rooz.forEach(x=>{g+=`<button class="ro${x==emr?' em':''}" onclick="baz('ruydad','',{tarikh:'${x}'})">${fa(jal(new Date(x+'T12:00:00'))[2])}<span>${dar(x).slice(0,3).map(i=>`<u class=${i.t}></u>`).join('')}</span></button>`});
+const l=rv.filter(i=>rooz.includes(i.tarikh||i.mohlat)).sort((a,b)=>(a.tarikh||a.mohlat)>(b.tarikh||b.mohlat)?1:-1);
+return`<div class=sr><div class=cn style="gap:.6rem"><button class=asli onclick="mahOfset--;bd()">ماه قبل</button><h2>${MAH[sm-1]} ${fa(sy)}</h2><button class=asli onclick="mahOfset++;bd()">ماه بعد</button></div><button class=asli onclick="baz('ruydad')">＋ رویداد</button></div><p class=kh style="padding:0 0 .6rem">روی هر روز بزن تا رویداد اضافه بشه · 🟣 رویداد 🔴 امتحان 🟠 ددلاین تسک</p><div class=cg>${g}</div>`+(l.map(i=>i.t=='kar'?kartKar(i):i.t=='emtehan'?kartEmtehan(i):kartRuydad(i)).join('')||khali('این ماه چیزی ثبت نشده'))}
+
+function emtehanV(){
+const l=az('emtehan').sort((a,b)=>a.tarikh>b.tarikh?1:-1);
+return head('شمارش معکوس امتحان‌ها','emtehan')+(l.map(kartEmtehan).join('')||khali('امتحانی ثبت نشده'))}
+
+function darsV(){
+const l=az('dars');
+return head('درس‌ها','dars')+(l.map(i=>`<div class="kart kar" style="--r:${i.rang}"><div class=gh><div class=mt>${esc(i.nam)}</div><div class=ri>${chip(i.id)}${nesh(i)}</div></div>${dokme(i.id)}</div>`).join('')||khali('اول درس‌هات رو اضافه کن تا به تسک و برنامه وصل بشن'))}
+
+function jostojuV(){
+const q=jostoju.trim().toLowerCase(),mt=s=>(s||'').toLowerCase().includes(q);
+const nt=bam().filter(i=>(i.t=='kar'||i.t=='yad')&&(mt(i.matn)||mt(i.onvan)||mt(i.barchasb)||mt((peyda(i.dars)||{}).nam)));
+const k=nt.filter(i=>i.t=='kar'),y=nt.filter(i=>i.t=='yad');
+return`<h2 class=sr>نتیجه‌ی جستجو برای «${esc(jostoju)}»</h2><h3 class=bk>تسک‌ها (${fa(k.length)})</h3>${k.map(kartKar).join('')||khali('چیزی پیدا نشد')}<h3 class=bk>نوت‌ها (${fa(y.length)})</h3>${y.length?`<div class=gr>${y.map(kartYad).join('')}</div>`:khali('چیزی پیدا نشد')}`}
+
+const NAMAHA={emruz:emruzV,kar:karV,yad:yadV,barname:barnameV,taghvim:taghvimV,emtehan:emtehanV,dars:darsV};
+function bd(){$('#bd').innerHTML=jostoju.trim()?jostojuV():NAMAHA[tab]()}
+const $=s=>document.querySelector(s);
+
+function render(){
+const app=$('#app');
+if(!hesab){
+app.innerHTML=marhale==0?`<div class=ln><form class=lb onsubmit="return vorudRamz(event)"><h1>📚 برنامه‌ی من</h1><p>رمز رو وارد کن</p><input type=password id=ramz placeholder="رمز" autofocus style="text-align:center"><button class=asli>ورود</button></form></div>`:`<div class=ln><div class=lb><h1>کدوم حساب؟</h1><p>یکی رو انتخاب کن</p><div class=hb>${HESABHA.map(h=>`<button onclick="entekhab('${h}')"><div class=av>${h[0].toUpperCase()}</div>${h}</button>`).join('')}</div></div></div>`;
+return}
+const digar=HESABHA.find(x=>x!=hesab);
+app.innerHTML=`<header><div class=hd><button class=hs onclick="entekhab('${digar}')" title="رفتن به حساب ${digar}"><span class=av>${hesab[0].toUpperCase()}</span>${hesab}<small>⇄ ${digar}</small></button><input id=jos placeholder="🔍 جستجو در تسک‌ها و نوت‌ها" value="${esc(jostoju)}" oninput="jostoju=this.value;bd()"><button onclick="poshtiban()" title="دانلود پشتیبان هر دو حساب">💾</button><button onclick="$('#fl').click()" title="بازیابی از فایل پشتیبان">📂</button><input type=file id=fl accept=".json" hidden onchange="bazyabi(this)"><button onclick="tam()" title="تاریک/روشن">🌓</button><button onclick="khoroj()" title="خروج">⎋</button></div><nav>${TABHA.map(([k,e,n])=>`<button class="${tab==k?'fa':''}" onclick="tab='${k}';jostoju='';render()"><span>${e}</span>${n}</button>`).join('')}</nav></header><main id=bd></main>`;
+bd()}
+
+function vorudRamz(e){e.preventDefault();if($('#ramz').value==RAMZ){marhale=1;render()}else{alert('رمز اشتباهه');$('#ramz').value=''}return false}
+function entekhab(h){hesab=h;tab='emruz';jostoju='';render()}
+function khoroj(){hesab=null;marhale=0;try{localStorage.removeItem('barname_hesab')}catch(e){}render()}
+function tam(){const t=document.documentElement.dataset.tam=='tar'?'':'tar';document.documentElement.dataset.tam=t;try{localStorage.setItem('barname_tam',t?'tar':'')}catch(e){}}
+function tik(id,el){const i=peyda(id);i.done=!i.done;sabr=Date.now()+600;neveshtan(i);const k=el.closest('.kart'),l=el.closest('.tik');k.classList.toggle('done',i.done);l.classList.add('pop');setTimeout(bd,550)}
+function pin(id){const i=peyda(id);i.pin=!i.pin;neveshtan(i);bd()}
+function hazf(id){const i=peyda(id);if(!confirm('این مورد حذف شود؟'))return;dade.items.filter(x=>x.id==id||(i.t=='dars'&&x.t=='barname'&&x.dars==id)).forEach(x=>pakkardan(x.id));bd()}
+
+function baz(t,id,pish){
+const i=id?peyda(id):Object.assign({olaviat:2,rang:'#6c5ce7',ruz:0},pish||{});
+t=id?i.t:t;
+const dh=az('dars');
+const fld=FORM[t].f.map(([k,l,n])=>{const v=i[k]==null?'':i[k];let c;
+if(n=='m')c=`<input name=${k} value="${esc(v)}">`;
+else if(n=='a')c=`<textarea name=${k} rows=5>${esc(v)}</textarea>`;
+else if(n=='c')c=`<input type=color name=${k} value="${v||'#6c5ce7'}">`;
+else if(n=='t')c=`<input type=date name=${k} value="${v}">`;
+else if(n=='o')c=`<select name=${k}>${[3,2,1].map(x=>`<option value=${x}${x==v?' selected':''}>${OLAV[x]}</option>`).join('')}</select>`;
+else if(n=='r')c=`<select name=${k}>${ROZHA.map((x,j)=>`<option value=${j}${j==v?' selected':''}>${x}</option>`).join('')}</select>`;
+else c=`<select name=${k}><option value="">— بدون درس —</option>${dh.map(d=>`<option value="${d.id}"${d.id==v?' selected':''}>${esc(d.nam)}</option>`).join('')}</select>`;
+return`<label class=fl>${l}${c}</label>`}).join('');
+const m=document.createElement('div');m.className='mo';m.id='modal';
+m.onclick=e=>{if(e.target==m)bast()};
+m.innerHTML=`<form class=mb onsubmit="return zakhireFarm(event,'${t}','${id||''}')"><h3>${id?'ویرایش':'افزودن'} ${FORM[t].n}</h3>${fld}<label class=mosh><input type=checkbox name=moshtarak ${i.moshtarak?'checked':''}> 🔴 مشترک؛ برای هر دو نفر ذخیره بشه</label><div class=bt><button type=button onclick="bast()">انصراف</button><button class=asli>ذخیره</button></div></form>`;
+document.body.appendChild(m)}
+function poshtiban(){
+const b=new Blob([JSON.stringify(dade,null,1)],{type:'application/json'}),a=document.createElement('a');
+a.href=URL.createObjectURL(b);a.download='barname-poshtiban-'+iso(new Date())+'.json';a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function bazyabi(el){
+const f=el.files[0];if(!f)return;
+const r=new FileReader();
+r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.items))throw 0;if(!confirm('اطلاعات این فایل بازیابی شود؟'))return;if(ONLINE){x.items.forEach(neveshtan)}else{dade=x;zakhire();render()}}catch(e){alert('این فایل پشتیبان معتبر نیست')}};
+r.readAsText(f);el.value=''}
+function bast(){const m=$('#modal');if(m)m.remove()}
+
+function zakhireFarm(e,t,id){
+e.preventDefault();
+const fd=new FormData(e.target),v={};
+FORM[t].f.forEach(([k,,n])=>{v[k]=fd.get(k)||'';if(n=='o'||n=='r')v[k]=+v[k]});
+v.moshtarak=fd.get('moshtarak')=='on';
+if(LAZEM[t].some(k=>v[k]==='')||(t=='yad'&&!v.onvan&&!v.matn)){alert('لطفاً بخش‌های لازم رو پر کن');return false}
+neveshtan(id?Object.assign(peyda(id),v):Object.assign({id:Date.now()+''+Math.floor(Math.random()*99),t,hesab,done:false,pin:false},v));
+bast();bd();return false}
+
+render();
+</script>
+</body>
+</html>
